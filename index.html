@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Imperial+Script&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -220,6 +221,13 @@
       pointer-events: none;
     }
 
+    .initial-cap {
+    display: inline-block;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.2em;
+    line-height: 1;
+    }
+
     /* Diagonal subtle bronze stripe for venue card headers */
     .bronze-stripe-header {
       background-color: #3D2B22;
@@ -286,7 +294,7 @@
         </div>
         <p class="font-script text-2xl sm:text-3xl text-antique mb-1">You Are Invited</p>
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso tracking-wide">Albert <span class="font-script text-gold font-normal">&amp;</span> Jamie</h2>
-        <p class="mt-2 text-[11px] uppercase tracking-[0.25em] text-bronze">December 19, 2026 &bull; Chennai</p>
+        <p class="mt-2 text-[11px] uppercase tracking-[0.25em] text-bronze">January 28, 2027 &bull; Chennai</p>
       </div>
 
       <!-- Envelope Pocket (Left, Right, Bottom Flaps) -->
@@ -361,9 +369,9 @@
         <div class="reveal my-2">
           <div class="flex items-center justify-center gap-3 sm:gap-5">
             <span class="text-gold/80 text-lg sm:text-2xl">&#10022;</span>
-            <h1 class="font-script text-6xl sm:text-7xl md:text-[5.6rem] leading-tight gold-text-gradient drop-shadow-sm py-3 px-3">
-              Albert &amp; Jamie
-            </h1>
+              <h1 class="text-6xl sm:text-7xl md:text-[6.2rem] leading-tight gold-text-gradient drop-shadow-sm py-3 px-3" style="font-family: 'Imperial Script', cursive;">
+                Albert &amp; Jamie
+              </h1>
             <span class="text-gold/80 text-lg sm:text-2xl">&#10022;</span>
           </div>
           <p class="font-serif italic text-lg sm:text-2xl text-umber/90 mt-2 max-w-xl mx-auto leading-relaxed">
@@ -375,7 +383,7 @@
         <!-- Date Banner -->
         <div class="reveal mt-8 mb-6 w-full max-w-md flex items-center justify-center gap-4">
           <span class="flex-1 h-px bg-gradient-to-r from-transparent to-gold/70"></span>
-          <span class="text-xs sm:text-sm uppercase tracking-[0.28em] font-semibold text-espresso">December 19, 2026</span>
+          <span class="text-xs sm:text-sm uppercase tracking-[0.28em] font-semibold text-espresso">January 28, 2027</span>
           <span class="flex-1 h-px bg-gradient-to-l from-transparent to-gold/70"></span>
         </div>
 
@@ -444,7 +452,7 @@
                 Sacrament of Marriage &amp; Vows
               </span>
               <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-2">The Holy Matrimony</h3>
-              <p class="text-sm font-medium text-antique mb-4">Saturday, December 19, 2026 &bull; 10:30 AM</p>
+              <p class="text-sm font-medium text-antique mb-4">Thursday, January 28, 2027 &bull; 10:30 AM</p>
               <p class="text-sm text-umber/85 leading-relaxed mb-5">
                 Join us in the sanctuary as we exchange our sacred vows, receive the nuptial blessing, and begin our life together in Christ.
               </p>
@@ -490,7 +498,7 @@
                 Fellowship, Dinner &amp; Celebration
               </span>
               <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-2">The Wedding Reception</h3>
-              <p class="text-sm font-medium text-antique mb-4">Saturday, December 19, 2026 &bull; 6:30 PM</p>
+              <p class="text-sm font-medium text-antique mb-4">Saturday, February 6, 2027 &bull; 6:30 PM</p>
               <p class="text-sm text-umber/85 leading-relaxed mb-5">
                 An evening of warm candlelight, heartfelt toasts, music, and a celebratory dinner as our families gather in thanksgiving.
               </p>
@@ -542,7 +550,7 @@
             </div>
             <div class="p-7 flex-1 flex flex-col justify-between">
               <div>
-                <p class="text-sm font-semibold text-antique mb-1">December 19, 2026 &bull; 10:30 AM</p>
+                <p class="text-sm font-semibold text-antique mb-1">January 28, 2027 &bull; 10:30 AM</p>
                 <p class="font-serif text-xl text-espresso font-medium mb-2">Sunstar Convention Centre Pala</p>
                 <p class="text-sm text-umber/80 leading-relaxed mb-4">
                   Oorassala, Olikandam Road, Pala Bypass Rd, Arunapuram, Pala, Kerala 686574
@@ -568,7 +576,7 @@
             </div>
             <div class="p-7 flex-1 flex flex-col justify-between">
               <div>
-                <p class="text-sm font-semibold text-antique mb-1">December 19, 2026 &bull; 6:30 PM</p>
+                <p class="text-sm font-semibold text-antique mb-1">February 6, 2027 &bull; 6:30 PM</p>
                 <p class="font-serif text-xl text-espresso font-medium mb-2">FAS Halls , Ameen Palace</p>
                 <p class="text-sm text-umber/80 leading-relaxed mb-4">
                   14, First Floor, Railway Sta Rd, Alandur, St.Thomas Mount, Tamil Nadu 600016
@@ -602,7 +610,7 @@
             </div>
             <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-champagne">RSVP</h2>
             <p class="font-serif italic text-lg text-champagne/80 mt-1">
-              Kindly confirm your presence by November 25, 2026
+              Kindly confirm your presence by January 1, 2027
             </p>
           </div>
 
@@ -684,8 +692,8 @@
     <!-- 5. FOOTER -->
     <footer class="bg-[#231812] text-ivory py-14 px-5 text-center border-t border-gold/30">
       <div class="max-w-xl mx-auto">
-        <p class="font-script text-4xl sm:text-5xl text-champagne mb-2">Albert &amp; Jamie</p>
-        <p class="text-xs uppercase tracking-[0.28em] text-gold mb-4">#AlbertAndJamie2026</p>
+        <p class="font-script text-4xl sm:text-5xl text-champagne mb-2" style="font-family: 'Imperial Script', cursive;">Albert &amp; Jamie</p>
+        <p class="text-xs uppercase tracking-[0.28em] text-gold mb-4">#AlbertAndJamie2027</p>
         <p class="font-serif italic text-base text-champagne/75 mb-6">
           &ldquo;And now these three remain: faith, hope and love. But the greatest of these is love.&rdquo; &mdash; 1 Corinthians 13:13
         </p>
@@ -904,7 +912,7 @@
       // -------------------------------
       // 5. Live Wedding Countdown
       // -------------------------------
-      const weddingTarget = new Date('2026-12-19T10:30:00+05:30').getTime();
+      const weddingTarget = new Date('2027-01-28T10:30:00+05:30').getTime();
       function updateCountdown() {
         const now = Date.now();
         const diff = Math.max(0, weddingTarget - now);
@@ -1061,7 +1069,7 @@
         document.getElementById('confirm-name').textContent = name;
         document.getElementById('confirm-summary').textContent =
           attending === 'Joyfully Accepts'
-            ? `We are overjoyed to welcome you (${count} ${count === '1' ? 'guest' : 'guests'}) on December 19, 2026.`
+            ? `We are overjoyed to welcome you (${count} ${count === '1' ? 'guest' : 'guests'}) on January 28, 2027.`
             : 'Thank you for letting us know. You will be warmly remembered in our prayers on our special day.';
 
         if (blessing) {
