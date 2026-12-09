@@ -1053,50 +1053,95 @@
 
       renderWishes();
 
-      const rsvpForm = document.getElementById('rsvp-form');
-      const rsvpSuccess = document.getElementById('rsvp-success');
-      const rsvpEditBtn = document.getElementById('rsvp-edit-btn');
 
-      rsvpForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('guest-name').value.trim();
-        const count = document.getElementById('guest-count').value;
-        const attending = document.querySelector('input[name="attending"]:checked').value;
-        const blessing = document.getElementById('guest-blessing').value.trim();
+        const RSVP_URL = 'https://script.google.com/macros/s/AKfycbw8_vlz3XW6p6LiNnTWdLjImppC-dYFiZSVjg_7IhUhgoIKUsr63BMTo9iqCjdhrTB3Vw/exec';
 
-        if (!name) return;
+        const rsvpForm = document.getElementById('rsvp-form');
+        const rsvpSuccess = document.getElementById('rsvp-success');
+        const rsvpEditBtn = document.getElementById('rsvp-edit-btn');
 
-        document.getElementById('confirm-name').textContent = name;
-        document.getElementById('confirm-summary').textContent =
-          attending === 'Joyfully Accepts'
-            ? `We are overjoyed to welcome you (${count} ${count === '1' ? 'guest' : 'guests'}) on January 28, 2027.`
-            : 'Thank you for letting us know. You will be warmly remembered in our prayers on our special day.';
+        rsvpForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
 
-        if (blessing) {
-          wishes.unshift({ name, note: blessing });
+          const name = document.getElementById('guest-name').value.trim();
+          const count = document.getElementById('guest-count').value;
+          const attendingInput = document.querySelector('input[name="attending"]:checked');
+          const blessing = document.getElementById('guest-blessing').value.trim();
+
+          if (!name || !count || !attendingInput) {
+            alert('Please complete all required fields.');
+            return;
+          }
+
+          const attending = attendingInput.value;
+          const submitButton = rsvpForm.querySelector('button[type="submit"]');
+
+          if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+          }
+
           try {
-            localStorage.setItem('dh_wedding_wishes', JSON.stringify(wishes.slice(0, 12)));
-          } catch (err) {}
-          renderWishes();
-        }
+            await fetch(RSVP_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              body: new URLSearchParams({
+                name: name,
+                count: count,
+                attending: attending,
+                blessing: blessing
+              })
+            });
 
-        rsvpForm.classList.add('hidden');
-        rsvpSuccess.classList.remove('hidden');
+            // Preserve the existing blessing display
+            if (blessing) {
+              wishes.unshift({ name, note: blessing });
 
-        if (window.confetti && attending === 'Joyfully Accepts') {
-          confetti({
-            particleCount: 55,
-            spread: 70,
-            origin: { y: 0.7 },
-            colors: ['#C59B5F', '#E5CFA8', '#FAF6F0']
-          });
-        }
-      });
+              try {
+                localStorage.setItem(
+                  'dh_wedding_wishes',
+                  JSON.stringify(wishes.slice(0, 12))
+                );
+              } catch (err) {}
 
-      rsvpEditBtn.addEventListener('click', () => {
-        rsvpSuccess.classList.add('hidden');
-        rsvpForm.classList.remove('hidden');
-      });
+              renderWishes();
+            }
+
+            document.getElementById('confirm-name').textContent = name;
+
+            document.getElementById('confirm-summary').textContent =
+              attending === 'Joyfully Accepts'
+                ? `We are overjoyed to welcome you (${count} ${count === '1' ? 'guest' : 'guests'}) on January 28, 2027.`
+                : 'Thank you for letting us know. You will be warmly remembered in our prayers on our special day.';
+
+            rsvpForm.classList.add('hidden');
+            rsvpSuccess.classList.remove('hidden');
+
+            if (window.confetti && attending === 'Joyfully Accepts') {
+              confetti({
+                particleCount: 55,
+                spread: 70,
+                origin: { y: 0.7 },
+                colors: ['#C59B5F', '#E5CFA8', '#FAF6F0']
+              });
+            }
+
+          } catch (error) {
+            console.error('RSVP submission error:', error);
+            alert('Unable to submit your RSVP. Please try again.');
+          } finally {
+            if (submitButton) {
+              submitButton.disabled = false;
+              submitButton.textContent = 'Submit RSVP';
+            }
+          }
+        });
+
+        rsvpEditBtn.addEventListener('click', () => {
+          rsvpSuccess.classList.add('hidden');
+          rsvpForm.classList.remove('hidden');
+        });
+
     })();
   </script>
 </body>
