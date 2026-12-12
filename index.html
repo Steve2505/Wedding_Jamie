@@ -23,6 +23,7 @@
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -144,6 +145,11 @@
             mix-blend-mode: screen;
             opacity: 0;
         }
+
+        .couple-name-font {
+            font-family: 'Alex Brush', cursive;
+            font-weight: 400;
+        }
     </style>
 </head>
 
@@ -190,9 +196,9 @@
             <div
                 class="relative p-10 border-4 border-double border-gold-500/50 bg-black/30 backdrop-blur-sm rounded-lg shadow-2xl transform transition-transform hover:scale-105 duration-700">
                 <h2 class="font-script text-gold-400 text-4xl md:text-6xl mb-4 entry-text">You Are Invited</h2>
-                <h1
-                    class="font-serif text-white text-5xl md:text-8xl font-bold mb-8 entry-text tracking-wider drop-shadow-lg">
-                    Dr. Albert & Jamie</h1>
+                <h1 class="couple-name-font text-white text-5xl md:text-8xl font-bold mb-8 entry-text tracking-wider drop-shadow-lg">
+                    Albert & Jamie
+                </h1>
 
                 <button id="openBtn"
                     class="group relative px-10 py-5 bg-royal-900 border border-gold-500 text-gold-500 font-serif text-xl tracking-widest uppercase overflow-hidden shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 hover:shadow-[0_0_40px_rgba(212,175,55,0.6)]">
@@ -236,9 +242,10 @@
                     class="gsap-hero-reveal font-serif text-gold-400 tracking-[0.3em] uppercase mb-4 transform translate-y-10 opacity-0">
                     Together with our families</p>
 
-                <h1
-                    class="gsap-hero-reveal font-script text-7xl md:text-9xl text-cream mb-6 transform translate-y-10 opacity-0 text-shadow-gold">
-                    Dr. Albert <span class="text-gold-500">&</span> Jamie
+                <h1 class="gsap-hero-reveal couple-name-font text-7xl md:text-9xl text-cream mb-6 transform translate-y-10 opacity-0 text-shadow-gold leading-tight">
+                    Dr. Albert
+                    <span class="block md:inline text-gold-500">&</span>
+                    Jamie
                 </h1>
 
                 <p
