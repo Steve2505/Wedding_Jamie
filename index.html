@@ -23,7 +23,7 @@
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -146,10 +146,12 @@
             opacity: 0;
         }
 
+        /* Wedding Couple Names - Italianno */
         .couple-name-font {
-            font-family: 'Alex Brush', cursive;
+            font-family: 'Italianno', cursive;
             font-weight: 400;
         }
+
     </style>
 </head>
 
@@ -196,8 +198,8 @@
             <div
                 class="relative p-10 border-4 border-double border-gold-500/50 bg-black/30 backdrop-blur-sm rounded-lg shadow-2xl transform transition-transform hover:scale-105 duration-700">
                 <h2 class="font-script text-gold-400 text-4xl md:text-6xl mb-4 entry-text">You Are Invited</h2>
-                <h1 class="couple-name-font text-white text-5xl md:text-8xl font-bold mb-8 entry-text tracking-wider drop-shadow-lg">
-                    Albert & Jamie
+                <h1 class="couple-name-font text-white text-4xl md:text-6xl mb-8 entry-text tracking-wider drop-shadow-lg">
+                    Albert <span class="mr-4">&</span> Jamie
                 </h1>
 
                 <button id="openBtn"
@@ -244,7 +246,7 @@
 
                 <h1 class="gsap-hero-reveal couple-name-font text-7xl md:text-9xl text-cream mb-6 transform translate-y-10 opacity-0 text-shadow-gold leading-tight">
                     Dr. Albert
-                    <span class="block md:inline text-gold-500">&</span>
+                    <span class="block md:inline text-gold-500 mr-10">&</span>
                     Jamie
                 </h1>
 
@@ -481,7 +483,7 @@
         </section>
 
         <footer class="bg-black text-center py-10 border-t border-royal-800">
-            <h2 class="font-script text-4xl text-gold-500 mb-4">Dr. Albert & Jamie</h2>
+            <h2 class="couple-name-font text-4xl text-gold-500 mb-4">Dr. Albert <span class="mr-4 ml-2">&</span> Jamie</h2>
             <p class="text-gray-500 text-sm uppercase tracking-widest">#AlbertJamieWedding</p>
             <p class="text-gray-700 text-xs mt-8">Designed with ❤️ for the special day</p>
         </footer>
